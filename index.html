@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1018">
+  <title>NIMBUS AI · Dal token agli agenti</title>
+  <link rel="stylesheet" href="deck.css">
+  <script src="chip.js" defer></script>
+  <script src="scenes.js" defer></script>
+  <script src="deck.js" defer></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="top wrap">
+      <div class="brand"><i class="logo" aria-hidden="true"><i></i><i></i><i></i></i>NIMBUS AI</div>
+      <button id="fullscreen" class="icon" aria-label="Presenta il diagramma a schermo intero" title="Presenta il diagramma (F)"><span aria-hidden="true">⛶</span> Presenta</button>
+    </div>
+    <nav id="tabs" class="wrap" aria-label="Scene"></nav>
+  </header>
+  <main class="wrap">
+    <header class="intro"><div><h1 id="title"></h1><p id="subtitle"></p></div><span id="year"></span></header>
+    <section class="board" aria-label="Flusso di esecuzione">
+      <div class="boardhead"><h2 id="action" aria-live="polite"></h2></div>
+      <div id="pan"><div id="diagram">
+        <h2 id="presentationTitle"></h2>
+        <svg id="routes" aria-hidden="true"><defs><marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10 2 5Z" fill="var(--route-color,var(--cyan))"/></marker></defs><path id="route" marker-end="url(#arrow)"></path></svg>
+        <section id="ui" class="station unit">
+          <header class="stationhead"><span class="port"></span><h3>Interfaccia utente</h3></header>
+          <div class="screen" id="screen"><div class="screenhead"><span class="lights" aria-hidden="true">● ● ●</span><span id="screenname"></span></div>
+            <div id="conversation" tabindex="0" aria-label="Messaggi"></div>
+          </div>
+        </section>
+        <section id="middle" class="station">
+          <header class="stationhead"><span class="port"></span><h3 id="middleTitle"></h3><button id="loop" hidden aria-haspopup="dialog" aria-controls="inspector" title="Mostra lo pseudocodice Python del ciclo"><i aria-hidden="true">⟳</i><code id="iteration"></code></button></header>
+          <div id="builder" class="unit module"><b id="builderName"></b><code id="sources"></code></div>
+          <section id="context" class="unit buffer"><div class="bufferhead"><h4 id="bufferTitle"></h4><button id="inspect" class="icon" title="Ispeziona il contesto completo" aria-label="Ispeziona il contesto completo">⤢</button></div>
+            <div id="stream" tabindex="0" aria-label="Token nel contesto"></div>
+          </section>
+          <div id="operations">
+            <div id="parser" class="unit module"><b>Output Parser</b><code id="parsed"></code></div>
+            <div id="tool" class="unit module"><b id="toolname"></b><code id="result"></code></div>
+          </div>
+          <div id="filter" class="unit module" hidden><b>Output</b><div id="preview"></div></div>
+        </section>
+        <section id="model" class="station unit" aria-label="LLM">
+          <header class="stationhead"><span class="port"></span><h3>LLM</h3></header>
+          <div class="modelrow"><div id="die" class="die"><canvas id="chip" role="img" aria-label="Rete neurale a quattro strati"></canvas><strong id="modelname"></strong></div></div>
+          <div id="probabilities" hidden><h4>Probabilità illustrative</h4><div id="choices"></div></div>
+        </section>
+        <section id="cacheView" hidden aria-label="Confronto a parità di sequenza">
+          <div class="buffer cache-sequence">
+            <div class="bufferhead"><h3>Sequenza generata</h3><span id="cacheRound"></span></div>
+            <div id="cacheSequence" class="cache-chips"></div>
+          </div>
+          <div class="cache-comparison">
+            <section class="buffer"><div class="bufferhead"><h3>Senza KV cache</h3></div>
+              <div class="cache-detail"><h4>Token elaborati al passo corrente</h4><div id="cacheBaseline" class="cache-chips"></div><p id="baselineCount"></p></div>
+            </section>
+            <section class="buffer"><div class="bufferhead"><h3>Con KV cache</h3></div>
+              <div class="cache-detail"><h4>Token elaborati al passo corrente</h4><div id="cacheFresh" class="cache-chips"></div><h4>K e V riutilizzati per questi token</h4><div id="cacheReused" class="cache-chips"></div><p id="cachedCount"></p></div>
+            </section>
+          </div>
+          <p id="cacheNote"></p>
+        </section>
+        <span id="packet" aria-hidden="true" hidden></span>
+        <dialog id="inspector" class="t-modal" aria-labelledby="inspectTitle"><header><h2 id="inspectTitle">Context</h2><button id="close" class="icon" aria-label="Chiudi">×</button></header><pre id="raw" tabindex="0"></pre><button id="copy">Copia stringa</button> <span id="copymsg" role="status"></span></dialog>
+      </div></div>
+      <div class="stepbar"><label for="seek">Passo <output id="count"></output></label><input id="seek" type="range" min="1" value="1" aria-label="Vai al passo"></div>
+    </section>
+  </main>
+  <footer><div class="wrap controls">
+    <button id="reset" title="Ricomincia la scena">↺ <span>Reset</span></button>
+    <label class="speed">Velocità <select id="speed" aria-label="Velocità delle animazioni"><option value="system" selected>Sistema</option><option value=".5">0,5×</option><option value="1">1×</option><option value="1.5">1,5×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+    <div class="navigation"><button id="prev" aria-label="Passo precedente">← <span>Precedente</span></button><button id="next" aria-label="Passo successivo"><span>Successivo</span> →</button></div>
+  </div></footer>
+</body>
+</html>
